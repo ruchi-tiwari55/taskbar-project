@@ -1,11 +1,18 @@
 const express = require("express");
 const router = express.Router();
 
-// 👇 yahan controller ka naam dhyaan se
-const { loginUser } = require("../controllers/userController");
+const {
+  registerUser, getAllUsers,
+  loginUser,
+  logoutUser,   // ✅ import logout
+} = require("../controllers/userController");
 
-console.log("loginUser =>", loginUser); // 🧪 test line
+router.post("/register", registerUser);// routes/userRoutes.js
+// all get register user
+router.get("/register", getAllUsers);
+
 
 router.post("/login", loginUser);
+router.post("/logout", logoutUser); // ✅ ADD THIS
 
 module.exports = router;
